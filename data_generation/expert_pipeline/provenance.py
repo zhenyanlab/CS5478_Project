@@ -59,7 +59,7 @@ def stamp_record(partial: dict[str, Any], *, ic_id: str | None = None, config_id
         "success_criteria_version": SUCCESS_CRITERIA_VERSION,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "config_id": config_id,
-        "output_namespace": "data/experts_v2",
+        "output_namespace": ACTIVE_DATASET.relative_to(ROOT).as_posix(),
     }
 
 

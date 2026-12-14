@@ -1,0 +1,21 @@
+# Deterministic offline Plan C demonstration selected by local Oracle search.
+# This is not a trained policy or a SUCCESS_NEW expert.
+impact:
+  config_id: local_airborne_recatch
+  axial_offset: 0.028
+  z: 0.55
+  tilt_deg: 0.0
+  approach: lateral
+  speed: 5.5
+  offset: -0.008
+  z_off: 0.00031406675715440514
+catch:
+  open_steps: 2
+  match: 0.9
+  approach_gain: 9.0
+  close_vrel_max: 0.8
+  force_close_after_s: 0.16
+  brake: 0.75
+  wrist_gain: 7.0
+  s_axial: -0.013
+  t_c: 0.002

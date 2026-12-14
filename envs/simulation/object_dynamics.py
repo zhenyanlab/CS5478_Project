@@ -64,10 +64,10 @@ def set_finger_object_sliding_mu(
         model.geom_friction[gid] = vec
         changed.append({"geom": int(gid), "slide_before": before, "slide_after": mu})
     if data is not None:
-        try:
-            mujoco.mj_setConst(model, data)
-        except Exception:
-            mujoco.mj_forward(model, data)
+        # Friction is read at runtime; it has no qpos0-derived constants.
+        # mj_setConst uses mjData as scratch space and resets live qpos, which
+        # previously erased the arm's home pose during randomization.
+        mujoco.mj_forward(model, data)
     return {
         "mu": mu,
         "n_geoms": len(changed),

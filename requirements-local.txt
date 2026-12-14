@@ -1,0 +1,7 @@
+# Local simulation/test extras. Full resolved versions are recorded in results.
+-r requirements.txt
+# Match tests/fixtures/physics_state_baseline.json.
+mujoco==3.12.0
+pytest
+imageio
+imageio-ffmpeg

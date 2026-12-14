@@ -15,6 +15,7 @@ from envs.simulation.grasp_quality import DeteriorationMeter, object_dropped, un
 from envs.simulation.object_dynamics import set_object_dynamics
 from envs.simulation.mujoco_ids import resolve_ids
 from envs.simulation.panda_xml import write_panda_torque
+from envs.simulation.model_loader import load_xml_model
 
 SCENE = ROOT / "assets" / "scene.xml"
 
@@ -43,7 +44,7 @@ def apply_solver_from_cfg(model: mujoco.MjModel, cfg: dict) -> None:
 
 def load_model(cfg: dict) -> tuple[mujoco.MjModel, mujoco.MjData]:
     write_panda_torque()
-    model = mujoco.MjModel.from_xml_path(str(SCENE))
+    model = load_xml_model(SCENE)
     apply_solver_from_cfg(model, cfg)
     data = mujoco.MjData(model)
     return model, data

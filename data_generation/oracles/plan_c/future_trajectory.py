@@ -286,9 +286,19 @@ def settle_grasp(sim, seconds: float = 0.45) -> dict:
     }
 
 
-def launch_ball(sim, *, speed: float, approach: str, offset: float, z_off: float = 0.0) -> dict:
+def launch_ball(sim, *, speed: float, approach: str, offset: float, z_off: float = 0.0,
+                velocity_scale: float = 1.0, ball_mass_kg: float | None = None,
+                heading_rad: float | None = None, elevation_rad: float = 0.0) -> dict:
     po = np.array(sim.data.xpos[sim.ids.object_body], float)
-    if approach == "top":
+    if approach == "azimuth":
+        if heading_rad is None or not np.isfinite([heading_rad,elevation_rad]).all():
+            raise ValueError("A continuous approach requires finite angles")
+        direction = np.array([np.cos(heading_rad),np.sin(heading_rad),0.])
+        tangent = np.array([-direction[1],direction[0],0.])
+        ray = np.cos(elevation_rad)*direction + [0.,0.,np.sin(elevation_rad)]
+        p_launch = po - .09*ray + offset*tangent + [0.,0.,z_off]
+        v0 = float(speed)*ray
+    elif approach == "top":
         p_launch = po + np.array([offset, 0.0, 0.055 + z_off])
         v0 = np.array([0.0, 0.0, -float(speed)])
     elif approach == "oblique":
@@ -304,6 +314,19 @@ def launch_ball(sim, *, speed: float, approach: str, offset: float, z_off: float
     else:
         p_launch = po + np.array([-0.06, offset, 0.04 + z_off])
         v0 = np.array([float(speed) * 0.7, 0.0, -float(speed) * 0.7])
+    if not np.isfinite(velocity_scale) or velocity_scale <= 0:
+        raise ValueError("velocity_scale must be finite and positive")
+    v0 *= velocity_scale
+    if ball_mass_kg is not None:
+        # Isolate this trial from other branches sharing the original model.
+        import copy
+        if not np.isfinite(ball_mass_kg) or ball_mass_kg <= 0:
+            raise ValueError("ball_mass_kg must be finite and positive")
+        sim.model = copy.copy(sim.model)
+        body = sim.ball_body
+        sim.model.body_inertia[body] *= ball_mass_kg / sim.model.body_mass[body]
+        sim.model.body_mass[body] = ball_mass_kg
+        mujoco.mj_setConst(sim.model, mujoco.MjData(sim.model))
     sim.set_guide_weld(False)
     apply_ball_free_state(sim, p_launch, v0)
     mujoco.mj_forward(sim.model, sim.data)

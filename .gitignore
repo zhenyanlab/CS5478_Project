@@ -64,3 +64,8 @@ wandb/
 # MuJoCo
 *.mjb
 MUJOCO_LOG.TXT
+
+# Generated held-sphere experiment scene; source is sphere_drop_scene.py.
+/assets/scene_sphere_drop.xml
+/assets/scene_cylinder_drop.xml
+assets/scene_cylinder_multidrop.xml

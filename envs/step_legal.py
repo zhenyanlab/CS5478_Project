@@ -21,7 +21,7 @@ N_SUB = 10
 TRACK = dict(kp_pos=1400.0, kd_pos=80.0, kp_ori=80.0, kd_ori=6.0, kp_null=2.0, kd_null=0.4)
 
 
-def step_legal(sim, action):
+def step_legal(sim, action, *, after_substep=None):
     """One 20 ms recovery step. Does not write qpos, qvel, or the ball pose."""
     action = np.clip(np.asarray(action, np.float32).reshape(7), -1.0, 1.0)
     rh = np.array(sim.data.xmat[sim.ids.hand_body].reshape(3, 3), float)
@@ -47,4 +47,6 @@ def step_legal(sim, action):
         vz_before = object_vz(sim)
         mujoco.mj_step(sim.model, sim.data)
         observe(sim, vz_before)
+        if after_substep is not None:
+            after_substep(sim)
     return action

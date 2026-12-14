@@ -114,7 +114,9 @@ class BallisticSim(GraspSim):
         scene = write_ballistic_scene()
         write_panda_torque()
         self.cfg = cfg
-        self.model = mujoco.MjModel.from_xml_path(str(scene))
+        from envs.simulation.model_loader import load_xml_model
+
+        self.model = load_xml_model(scene)
         apply_solver_from_cfg(self.model, cfg)
         self.data = mujoco.MjData(self.model)
         self.ids = resolve_ids(self.model)

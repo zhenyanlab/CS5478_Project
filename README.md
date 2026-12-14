@@ -18,11 +18,26 @@ Previous Precision Oracle trajectories are not training data for this Oracle. Th
 
 ## Documents
 
+The randomized held-sphere drop/regrasp and pure RGB8 experiment is documented in [docs/SPHERE_RANDOMNESS_ACCEPTANCE.md](docs/SPHERE_RANDOMNESS_ACCEPTANCE.md). Its 12-second regrasp criterion is separate from the original nominal handoff criterion. The earlier RGB8 plus robot-state control comparison is in [docs/VISUAL_RELEASE_EXPERIMENT.md](docs/VISUAL_RELEASE_EXPERIMENT.md).
+
+The follow-up initialization fix, continuous holding observation and retraining are documented in [docs/SPHERE_STATE_FIX_EXPERIMENT.md](docs/SPHERE_STATE_FIX_EXPERIMENT.md). Old experiment source snapshots preserve the previous environment behavior.
+
+The next data aggregation and continuation-training round is documented in [docs/SPHERE_CORRECTION_TRAINING.md](docs/SPHERE_CORRECTION_TRAINING.md), including a matched comparison with the previous checkpoint.
+
+The continuous RGB8 holding experiment and its fixed-hold comparison are documented in [docs/SPHERE_ACTIVE_HOLD_EXPERIMENT.md](docs/SPHERE_ACTIVE_HOLD_EXPERIMENT.md).
+
+Restoring the original cylinder, a matched sphere/cylinder comparison, and fresh pure RGB8 cylinder training are documented in [docs/CYLINDER_RESTORE_EXPERIMENT.md](docs/CYLINDER_RESTORE_EXPERIMENT.md).
+
+The new global/local RGB + joint/tactile + explicit 2-D relative-position candidate is documented in [docs/CYLINDER_FUSION_EXPERIMENT.md](docs/CYLINDER_FUSION_EXPERIMENT.md). This candidate actually consumes numerical state; the earlier image-only baseline remains preserved.
+
+Input boundary: RGB8 describes the neural network only. The full system also consumes robot state and MuJoCo contact signals for phase transitions, fixed holding, servo control, and termination; it is not end-to-end vision-only. See [docs/CONTROL_INPUT_CONTRACT.md](docs/CONTROL_INPUT_CONTRACT.md).
+
 | Doc | Contents |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Package boundaries, six-branch flow, dataset versions, success definitions |
 | [docs/ORACLE_STATE_MACHINE_SPEC.md](docs/ORACLE_STATE_MACHINE_SPEC.md) | Precision state machine and the module that implements each phase |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Checkpoints, regression commands, historical experiment locations |
+| [docs/CONTROLLED_RELEASE_TRAINING.md](docs/CONTROLLED_RELEASE_TRAINING.md) | Self-contained scratch training for strict post-detachment controlled release; separate from SUCCESS_NEW |
 
 ## Setup
 
