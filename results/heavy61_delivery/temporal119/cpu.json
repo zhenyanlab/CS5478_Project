@@ -1,0 +1,20 @@
+{
+  "alignment118": {
+    "sha": "da158437230010c07ad2531f20e9c752ab9b6b0a2345aa2de28bb8123cff507a",
+    "parameters": 443650,
+    "size": 1911594,
+    "median_ms": 9.07275,
+    "p95_ms": 9.70511,
+    "calls": 150,
+    "threads": 1
+  },
+  "temporal119": {
+    "sha": "263af78ba685bff92f9f5400e3c275e38416027aacfb1131f2d4f8515b0b1501",
+    "parameters": 2477314,
+    "size": 10116233,
+    "median_ms": 10.39635,
+    "p95_ms": 11.03459,
+    "calls": 150,
+    "threads": 1
+  }
+}

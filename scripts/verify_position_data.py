@@ -64,6 +64,23 @@ def verify_demo(d,r):
     assert rgb.shape==(n+7,256,256,3) and rgb.dtype==np.uint8
     assert np.all(np.ptp(rgb,axis=(1,2,3))>10)
     assert np.all(np.any(rgb[1:]!=rgb[:-1],axis=(1,2,3)))
+    # Older packages do not have post-action observations. If any are
+    # present, require the complete catch and the full follow-up interval.
+    if any(k.startswith("outcome_") for k in d):
+        outcome=d["outcome_frames"]
+        assert outcome.shape==(51,256,256,3) and outcome.dtype==np.uint8
+        assert np.all(np.ptp(outcome,axis=(1,2,3))>10)
+        np.testing.assert_array_equal(d["outcome_ms"],2*len(post)+20*np.arange(51))
+        np.testing.assert_array_equal(d["outcome_action_ms"],20*(n+np.arange(50)))
+        trace=d["outcome_contacts"]
+        assert trace.shape==(501,4) and trace[0,3] and not trace[0,1]
+        np.testing.assert_array_equal(trace[0],post[-1])
+        hold=d["outcome_actions"]
+        assert hold.shape==(50,7) and np.isfinite(hold).all() and np.abs(hold).max()<=1
+        assert d["outcome_qpos"].shape==(51,len(d["release_qpos"]))
+        assert np.isfinite(d["outcome_qpos"]).all()
+        assert d["trace_width_mm"].shape==(len(post)+500,)
+        np.testing.assert_allclose(d["trace_width_mm"][:len(post)],ap[1:],atol=1e-5)
     release=np.r_[d["release_qpos"],d["release_qvel"]]
     assert np.isfinite(release).all()
     return dict(steps=n,release_hash=hashlib.sha256(release.tobytes()).hexdigest())

@@ -1,0 +1,18 @@
+read 10500 420
+0 None action 0.37109 close 417 reopen 182 offset error mm 19.78 seconds 13.0
+action gradients {'vision': 0.12524685263633728, 'detail': 0.0016942272195592523, 'robot': 0.00023026909912005067}
+1 None action 0.35536 close 503 reopen 175 offset error mm 6.06 seconds 30.3
+2 None action 0.34973 close 583 reopen 174 offset error mm 6.15 seconds 47.1
+3 None action 0.34855 close 456 reopen 186 offset error mm 5.12 seconds 64.2
+4 None action 0.33927 close 571 reopen 178 offset error mm 5.13 seconds 80.9
+5 None action 0.33588 close 548 reopen 183 offset error mm 4.96 seconds 97.6
+6 None action 0.33347 close 499 reopen 190 offset error mm 4.64 seconds 114.3
+7 None action 0.33253 close 535 reopen 186 offset error mm 4.6 seconds 131.2
+8 None action 0.32838 close 535 reopen 188 offset error mm 4.4 seconds 148.1
+9 None action 0.32884 close 534 reopen 188 offset error mm 4.43 seconds 165.0
+10 None action 0.32843 close 539 reopen 187 offset error mm 4.42 seconds 181.9
+11 None action 0.33056 close 536 reopen 187 offset error mm 4.44 seconds 198.8
+12 None action 0.33136 close 536 reopen 187 offset error mm 4.44 seconds 215.5
+8 extra action 0.38129 close 520 reopen 176 offset error mm 7.55 seconds 215.8
+8 detail action 0.34261 close 532 reopen 183 offset error mm 5.83 seconds 216.1
+done 8 263af78ba685bff92f9f5400e3c275e38416027aacfb1131f2d4f8515b0b1501

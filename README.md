@@ -1,5 +1,25 @@
 # CS5478 grasp recovery
 
+## 当前稳定版 V119
+
+**[相对原仓库的修改与最终测试报告](docs/CS5478-V119.md) · [PDF](output/pdf/CS5478-V119.pdf)**
+
+在 MuJoCo 的 512 次随机撞脱中，专家可稳接 205 次，V119 在其中稳接 63 次（30.73%）。其余 307 次单列，其中模型独立稳接 4 次。只加载 [catch.pt](results/heavy61_delivery/temporal119/catch.pt)。输入为 8 帧 256×256 全臂 RGB、8 组 54 维同步观测和控制步号，输出 7 维动作。空中夹回后须连续稳住 1 秒。
+
+[连续四轮演示](results/heavy61_delivery/temporal119/continuous/continuous-detail.mp4) · [原速](results/heavy61_delivery/temporal119/continuous/continuous.mp4) · [在用训练数据](results/heavy61_delivery/forecast115/parts-1GB/parts.csv)
+
+在项目根目录用 Python 3.11 运行。第一条推理命令只依赖 NumPy 与 PyTorch。后两条复核随仓库交付的仿真记录和模型，完整训练数据包需另备。训练机可额外使用 `verify119.py` 的 `--full` 选项校验全部数据。续训从 V119 权重开始，旧版初始化权重已清理。
+
+```powershell
+python -m pip install -r requirements-local.txt torch pillow
+$v = 'results/heavy61_delivery/temporal119'
+python -I scripts/predict114.py "$v/catch.pt" "$v/example.npz"
+python scripts/verify119.py $v
+python -m pytest tests/test_temporal119.py -q
+```
+
+## 原始课程项目说明
+
 A MuJoCo Panda recovers a cylinder after a disturbance, then either hands the object to the nominal controller or runs the Precision Oracle before that handoff. Control is a legal 7D action at 20 ms. Runtime observations are 39D. Task success for a new expert is **SUCCESS_NEW**. **SUCCESS_12S** is recorded separately and does not replace it. On `GROUND_SCENE`, a latched **GROUND_DROP** is terminal.
 
 The authoritative Oracle is `data_generation/oracles/precision/state_machine.py`. Plan A, B, and C stage-1 search stays in `data_generation/oracles/plan_{a,b,c}/`. Expert generation has six branches, selected by id:

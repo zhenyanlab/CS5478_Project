@@ -1,0 +1,146 @@
+[
+  {
+    "launch": 12.58000000000087,
+    "hit": 12.59000000000087,
+    "release": 12.922000000000871,
+    "event": 13.03800000000087,
+    "end": 14.042000000001359,
+    "spec": {
+      "approach": "azimuth",
+      "heading_rad": 0.4773557629130072,
+      "elevation_rad": 0.23787450737894844,
+      "speed": 9.39474836817341,
+      "offset": 0.017140541248061324,
+      "z_off": -0.013910749466050622,
+      "ball_mass_kg": 0.08
+    },
+    "model": {
+      "caught": true,
+      "active": true,
+      "stable": true,
+      "ms": 116,
+      "extra": 10,
+      "wait": 4,
+      "free_ms": 100,
+      "gap_mm": 16.081269319366225,
+      "first_loss_ms": null,
+      "ground": false,
+      "open_after": 0
+    },
+    "hit_speed": 0.20754199895541173,
+    "xyz": [
+      0.5682072974300538,
+      -0.043364842999530924,
+      0.43878817724288366
+    ],
+    "pickup": false,
+    "delay": 203,
+    "screened": 108,
+    "start": 6290
+  },
+  {
+    "launch": 17.4620000000012,
+    "hit": 17.472000000001202,
+    "release": 17.5180000000012,
+    "event": 17.6340000000012,
+    "end": 18.63800000000055,
+    "spec": {
+      "approach": "azimuth",
+      "heading_rad": 1.8657039393921142,
+      "elevation_rad": -0.3221301863507128,
+      "speed": 11.253471158528598,
+      "offset": -0.029879432696198287,
+      "z_off": -0.013559249095092374,
+      "ball_mass_kg": 0.08
+    },
+    "model": {
+      "caught": true,
+      "active": true,
+      "stable": true,
+      "ms": 116,
+      "extra": 10,
+      "wait": 4,
+      "free_ms": 108,
+      "gap_mm": 16.49152645951897,
+      "first_loss_ms": null,
+      "ground": false,
+      "open_after": 0
+    },
+    "hit_speed": 0.0744162998512541,
+    "xyz": [
+      0.48617823022961837,
+      -0.22090964866855173,
+      0.5606865717831298
+    ],
+    "pickup": false,
+    "delay": 171,
+    "screened": 7,
+    "start": 8731
+  },
+  {
+    "launch": 21.437999999998997,
+    "hit": 21.445999999998996,
+    "release": 21.447999999999,
+    "event": 21.653999999998998,
+    "end": 31.22799999999357,
+    "spec": {
+      "approach": "azimuth",
+      "heading_rad": -0.05852324687675026,
+      "elevation_rad": -0.48462655275003474,
+      "speed": 14.444485680170501,
+      "offset": -0.02505355274386619,
+      "z_off": 0.007680161970766375,
+      "ball_mass_kg": 0.08
+    },
+    "model": {
+      "caught": false,
+      "active": false,
+      "stable": false,
+      "ms": 206,
+      "extra": 0
+    },
+    "hit_speed": 0.08766681254008994,
+    "xyz": [
+      0.4389040115507876,
+      0.12481670468726894,
+      0.43992674446910346
+    ],
+    "pickup": true,
+    "delay": 140,
+    "screened": 21,
+    "start": 10719
+  },
+  {
+    "launch": 35.08799999999692,
+    "hit": 35.09599999999692,
+    "release": 35.125999999996914,
+    "event": 35.39799999999692,
+    "end": 53.02600000001884,
+    "spec": {
+      "approach": "azimuth",
+      "heading_rad": 0.9629553840400664,
+      "elevation_rad": -0.2729536945583541,
+      "speed": 9.730989129115887,
+      "offset": 0.0073972585681096326,
+      "z_off": -0.02020652902855584,
+      "ball_mass_kg": 0.08
+    },
+    "model": {
+      "caught": false,
+      "active": false,
+      "stable": false,
+      "ms": 272,
+      "extra": 0
+    },
+    "hit_speed": 0.15204494332483853,
+    "xyz": [
+      0.4088518815487763,
+      -0.012388806478404811,
+      0.5053836265871017
+    ],
+    "pickup": true,
+    "delay": 193,
+    "screened": 115,
+    "start": 17544
+  }
+]

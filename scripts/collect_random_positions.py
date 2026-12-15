@@ -12,6 +12,7 @@ from contact_trigger_expert import first_free, fork, mp, save_npz, st, write
 from diagnose_truth_pursuit import contact_row, run_observed
 from evaluate_regrasp_attempts import physical_replay
 from expand_corrective_data import excluded, read
+from grasp_outcome import record_outcome
 from moving_dataset import carry, STATE
 from post_loss import recovery_opening
 from run_visual_intercept import FULL_ARM_CAMERA, Sensor
@@ -202,18 +203,23 @@ def visual_replay(snaps,tick,actions,expected):
     for t in range(tick-70,tick,10):
         capture(*snaps[t])
     initial,previous=snaps[tick]
-    def policy(s,j):
+    def before(s,j):
         capture(s,actions[j-1] if j else previous)
-        return actions[j]
-    with recovery_opening(10):
-        ok,cmd,post=run_observed(fork(initial),policy)
-    assert ok and first_event(post)==(len(post)-1,True)
-    np.testing.assert_array_equal(cmd,actions)
-    np.testing.assert_array_equal(post,expected)
+    # Keep the post-action observations out of the expert's causal inputs.
+    outcome_frames=[]
+    def after_catch(s):
+        sample=fork(s)
+        mujoco.mj_forward(sample.model,sample.data)
+        sensor.capture(sample,np.zeros(7,dtype=np.float32))
+        outcome_frames.append(sensor.frames[-1].copy())
+    outcome=record_outcome(fork(initial),actions,expected,contact_row,
+                           before=before,on_frame=after_catch)
+    outcome['outcome_frames']=np.stack(outcome_frames)
+    assert len(outcome_frames)==len(outcome['outcome_ms'])
     np.testing.assert_allclose(np.diff(times),.02,rtol=0,atol=1e-8)
-    idx=np.arange(len(cmd))[:,None]+np.arange(8)
+    idx=np.arange(len(actions))[:,None]+np.arange(8)
     return dict(frames=np.stack(frames),robot=np.stack(states)[idx],indices=idx,times=times,
-                post=post,actions=cmd,grams=80,decision_step=0)
+                post=expected,actions=actions,grams=80,decision_step=0,**outcome)
 
 
 def search(job):
