@@ -1,0 +1,25 @@
+﻿版本,实验,全部撞脱,专家有解,漏抓,首触未达标,原有效夹回,夹回后触地,失力未触地,原稳接,原稳接率,Wilson下限,Wilson上限,未评分,未评分中原稳接,后续有效夹回,后续新增稳接,计入补抓稳接,计入补抓稳接率,权重SHA256,原统计来源,补抓来源
+V119,冻结基线,512,205,19,50,136,47,26,63,30.73%,24.82%,37.35%,307,4,,,,,263af78ba685bff92f9f5400e3c275e38416027aacfb1131f2d4f8515b0b1501,results/heavy61_delivery/temporal119/results.json,
+V119黑图,全黑画面,512,222,142,37,43,27,7,9,4.05%,2.15%,7.52%,290,0,,,,,263af78ba685bff92f9f5400e3c275e38416027aacfb1131f2d4f8515b0b1501,results/heavy61_delivery/temporal119/black-screen/results.json,
+V120对照,4 层续训,256,113,14,32,67,26,16,25,22.12%,15.46%,30.62%,143,2,,,,,cb7a5f1743eea9e2c4569e99147119af72d01aab173765f9cd0f6dc84292eb22,results/heavy61_delivery/control120/results.json,
+V120,8 层,256,106,6,28,72,28,10,34,32.08%,23.95%,41.45%,150,3,,,,,5bb9d73c61cb8bfe813f720a53ac23e5cc1ba3e8a390a66564b71a79b5b71a85,results/heavy61_delivery/depth120/results.json,
+V121,8 层加宽,256,103,17,23,63,28,8,27,26.21%,18.69%,35.45%,153,7,,,,,13b8754a00d92677a61c111a4e90d70e4de4fdfe789ee8c2bc967a54f6c1d19a,results/heavy61_delivery/wide121/results.json,
+V122,局部高清,256,108,19,19,70,27,15,28,25.93%,18.59%,34.92%,148,2,,,,,7258e5672941b6b971cdae3a5b9b6aca7a5229d862769acbffea81eee6145ace,results/heavy61_delivery/vision122/results.json,
+V123,16 层与 1024 图像,256,121,16,21,84,33,17,34,28.10%,20.86%,36.69%,135,3,,,,,ff87162daa168b34ecd964c78d8d9b98340e08ee8c2061a053865bbe11b9ca18,results/heavy61_delivery/native16/results.json,
+V124,位置损失,256,107,13,34,60,24,14,22,20.56%,13.99%,29.17%,149,3,,,,,d3e69517e84b4cad72af7db7a55d5f775a9cde86aab9627b72af5ad7b427c25a,results/heavy61_delivery/pos124/results.json,
+V125,位置、速度,256,105,10,31,64,19,25,20,19.05%,12.68%,27.60%,151,2,,,,,ce07df5be3da025f85c83946faf7267b73dc573e4cf2bb32ea3234ba492c62d1,results/heavy61_delivery/speed125/results.json,
+V126,再加角度,256,91,5,27,59,26,12,21,23.08%,15.62%,32.72%,165,6,,,,,298dc5951cd75fb61edc0dd3eb1311aaf3cd3c2d547ef1d24488d9e41536b757,results/heavy61_delivery/angle126/results.json,
+V127,单分支 PPO,256,106,12,22,72,28,17,27,25.47%,18.14%,34.52%,150,3,,,,,e1500d9a1f3c46d3f5fcded828d485c970aeb1b76e87b04b0975e28fc666c281,results/heavy61_delivery/reinforce127/results.json,
+V128,八分支 PPO,256,111,21,27,63,19,7,37,33.33%,25.25%,42.53%,145,6,,,,,2df0ba28b394650dbac80edf58a2cef3cd14273b35831e735adccaf79d600814,results/heavy61_delivery/branch128/results.json,
+V129,优先练漏抓,256,98,15,25,58,19,9,30,30.61%,22.36%,40.32%,158,6,,,,,419717eb918acae6027b8025b7540f8abc0b8e150a621be80706ac429b3a72a8,results/heavy61_delivery/focus129/results.json,
+V130,单步探索,256,103,12,25,66,24,12,30,29.13%,21.23%,38.52%,153,4,,,,,fe411ba315efa2deb251049c67dfd70166c1626dc5c9eb0d23b3ccc217739759,results/heavy61_delivery/step130/results.json,
+V132,多任务监督,256,106,17,20,69,22,15,32,30.19%,22.27%,39.49%,150,2,,,,,b15d9f32eb8c92261f6aa38946a60eb4983ceb50c37373f792dc3ad2de524403,results/heavy61_delivery/multi132/results.json,
+V133,连续动作,256,100,11,18,71,25,15,31,31.00%,22.78%,40.63%,156,3,,,,,143e1f6dc7e08f6775ca0b6765bf717858b08268d136c0a2d15f7062d6f0e5e5,results/heavy61_delivery/sequence133/results.json,
+V134,提前预测合爪,256,99,9,26,64,24,10,30,30.30%,22.13%,39.95%,157,0,,,,,bd78c8a4d417429ff044f69468711414c422eaaeda01e99bc4f9b47632f0ec19,results/heavy61_delivery/lead134/results.json,
+V135,比较开合选择,256,100,28,8,64,25,12,27,27.00%,19.27%,36.43%,156,2,,,,,eb1646f48529cdcb5386b04c8ad7bc758f07abcbd2ffbd02691682241d59a45d,results/heavy61_delivery/choice135/results.json,
+V137,从零分阶段训练,256,103,16,27,60,23,14,23,22.33%,15.37%,31.28%,153,5,11,7,30,29.13%,2bd4ea72b5448b677f232aa747cba933bc5c24d414ac129eb2820f20881afbf6,results/heavy61_delivery/scratch137/results.json,output/mt137/failures/retry.json
+V138,接触过程,256,99,16,24,59,21,12,26,26.26%,18.60%,35.70%,157,6,3,1,27,27.27%,864fc3c4fc2d7f4aee73fef350d4611eb8a8d4067c13cc03f237c6f648049c77,results/heavy61_delivery/joint138/results.json,output/mt138/retry.json
+V139,提前转腕,256,106,17,13,76,27,18,31,29.25%,21.43%,38.51%,150,1,4,1,32,30.19%,4fc4afacab43fd8d2bea63aaab92a98a91bf15bfc5b5fd6876952ba07bcdf44e,results/heavy61_delivery/track139/results.json,output/mt139/retry.json
+V140,专家纠偏,256,112,18,25,69,25,15,29,25.89%,18.68%,34.71%,144,3,5,1,30,26.79%,0d589ce9c4aa14dc00c45a2b7dc470742bed1bdd6e10db1c76eab50962fbaf61,results/heavy61_delivery/repair140/results.json,output/mt140/retry.json
+V141,两项损失微调,256,93,17,16,60,23,18,19,20.43%,13.49%,29.72%,163,4,6,3,22,23.66%,47b03b5b2551a9efb9a84f45ed85b82c4dd21833d143d1cc8d8f217062890ea7,results/heavy61_delivery/simple141/results.json,output/mt141/retry.json
+V142,两项损失从零训练,256,106,26,29,51,17,11,23,21.70%,14.92%,30.46%,150,3,4,2,25,23.58%,c6eac3d199749b80909b3d7848a43c2376324dbe3720ba74faafa328063fdf14,results/heavy61_delivery/scratch142/results.json,output/mt142/retry.json

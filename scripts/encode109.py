@@ -113,7 +113,10 @@ def make(d,index,audit):
     ats=np.r_[20*np.arange(-len(d['warm']),len(d['ap']))-2*t,20*np.arange(n+50)]
     assert np.all(actions[ats<0,6]>.999) and np.isfinite(actions).all() and abs(actions).max()<=1
     assert np.all(np.diff(ats)>0) and len(ats)==len(actions)
-    def stage(x):return '撞击前' if x< -2*t else '撞击阶段' if x<0 else name+'追抓' if x<20*n else '保持控制'
+    def stage(x):
+        if 0<=x<20*n and 'takeover' in d:
+            return '模型追抓' if x<20*int(d['takeover']) else '专家纠偏'
+        return '撞击前' if x< -2*t else '撞击阶段' if x<0 else name+'追抓' if x<20*n else '保持控制'
     def show(a):return [format(float(v),'.17g') for v in a]
     cmdrows=[['指令编号','视频发令_ms','相对脱手_ms','控制阶段',*NAMES]]
     for i,(x,u) in enumerate(zip(ats,actions,strict=True)):cmdrows.append([i+1,x+start,x,stage(x),*show(u)])
@@ -138,6 +141,7 @@ def make(d,index,audit):
     row=[key,key,'独立随机'+name,len(stamps),off,int(d['free']),float(d['gap']),h,n,int(d['closes']),h+start,1000,501,80,
          spec['speed'],np.degrees(spec['heading_rad'])%360,np.degrees(spec['elevation_rad']),*d['xyz'],
          folder+'.mp4',folder+'-frames.csv',folder+'-commands.csv',str(d['state_sha']),hashlib.sha256(video).hexdigest()]
+    if 'takeover' in d:row[2]='训练集纠偏重放'
     return row,[video,as_csv(frames),commands]
 
 def init(lock,lib):

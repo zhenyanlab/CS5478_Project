@@ -139,7 +139,7 @@ def summarize(rows):
     return dict(n=len(rows),eligible=n,won=wins,failed=n-wins,unscored=len(rows)-n,
                 rate=wins/n if n else None,other_success=sum(not r['eligible'] and r['model']['stable'] for r in rows))
 
-def main(root,model,count,*,worker=case,setup=sim.setup):
+def main(root,model,count,*,worker=case,setup=sim.setup,workers=10):
     if count<1:raise ValueError('positive count required')
     entropy=secrets.randbits(128)
     folder=root/f'{entropy:032x}'
@@ -148,7 +148,7 @@ def main(root,model,count,*,worker=case,setup=sim.setup):
     print('id',folder.name,flush=True)
     write(folder/'plan.json',dict(run=folder.name,model=sha,count=count))
     start=time.time();rows=[]
-    with mp.Pool(10,setup,(mp.Lock(),model)) as pool:
+    with mp.Pool(workers,setup,(mp.Lock(),model)) as pool:
         for row in pool.imap(worker,[(folder,i,entropy) for i in range(count)]):
             rows.append(row)
             if len(rows)%16==0:print(len(rows),round(time.time()-start,1),flush=True)

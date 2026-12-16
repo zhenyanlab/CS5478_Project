@@ -1,3 +1,4 @@
 # Preserve bytes of hashed V119 evidence across Windows and Unix checkouts.
 results/heavy61_delivery/temporal119/** -text
 results/heavy61_delivery/forecast115/plan.json -text
+output/pdf/*.pdf binary
